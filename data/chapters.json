@@ -1,0 +1,116 @@
+{
+  "title": "수원역량강화 AI 실습 스튜디오",
+  "subtitle": "맞춤설정부터 시설자료까지 11개 실습",
+  "lecturer": "동네횃불",
+  "date": "2026.05.18",
+  "chapters": [
+    {
+      "id": "01-custom-settings",
+      "num": 1,
+      "title": "맞춤설정 세팅",
+      "subtitle": "한국어·검증·쉬운 설명을 기본값으로",
+      "target": "ChatGPT / Gemini",
+      "gemUrl": "https://gemini.google.com/",
+      "file": "chapters/01-custom-settings.html"
+    },
+    {
+      "id": "02-prompt-making",
+      "num": 2,
+      "title": "프롬프트 만들기 (메타 프롬프트)",
+      "subtitle": "업무 한 줄로 반복 사용 프롬프트 받기",
+      "target": "Gemini",
+      "gemUrl": "https://gemini.google.com/",
+      "file": "chapters/02-prompt-making.html"
+    },
+    {
+      "id": "03-gem-builder",
+      "num": 3,
+      "title": "나만의 Gem 만들기",
+      "subtitle": "키워드만으로 안정적인 프롬프트 생성기",
+      "target": "Gemini Gem",
+      "gemUrl": "https://gemini.google.com/",
+      "file": "chapters/03-gem-builder.html"
+    },
+    {
+      "id": "04-notebook-rag",
+      "num": 4,
+      "title": "NotebookLM / RAG 연결",
+      "subtitle": "공식 자료에 근거한 답변 흐름",
+      "target": "NotebookLM",
+      "gemUrl": "https://notebooklm.google.com/",
+      "file": "chapters/04-notebook-rag.html"
+    },
+    {
+      "id": "05-minutes",
+      "num": 5,
+      "title": "학운위 회의록 자동 작성",
+      "subtitle": "정식본 + 홈페이지 게시용 두 가지를 한 번에",
+      "target": "Gemini",
+      "gemUrl": "https://gemini.google.com/",
+      "file": "chapters/05-minutes.html"
+    },
+    {
+      "id": "06-budget-summary",
+      "num": 6,
+      "title": "추경예산안 요약",
+      "subtitle": "추경 PDF → 학운위 심의용 요약서 한 장",
+      "target": "Gemini",
+      "gemUrl": "https://gemini.google.com/",
+      "file": "chapters/06-budget-summary.html"
+    },
+    {
+      "id": "07-budget-request",
+      "num": 7,
+      "title": "예산신청서 작성",
+      "subtitle": "견적서·참고 신청서로 소규모 개선사업 신청서",
+      "target": "Gemini",
+      "gemUrl": "https://gemini.google.com/",
+      "file": "chapters/07-budget-request.html"
+    },
+    {
+      "id": "08-ocr-items",
+      "num": 8,
+      "title": "영수증 OCR 물품내역",
+      "subtitle": "거래명세서 → K-에듀파인 탭 구분 표",
+      "target": "Gemini",
+      "gemUrl": "https://gemini.google.com/",
+      "file": "chapters/08-ocr-items.html"
+    },
+    {
+      "id": "09-hdd-serial",
+      "num": 9,
+      "title": "불용품 HDD 시리얼 정리",
+      "subtitle": "본체 라벨 ↔ 시리얼 1:1~2 매칭 엑셀",
+      "target": "Gemini",
+      "gemUrl": "https://gemini.google.com/",
+      "file": "chapters/09-hdd-serial.html"
+    },
+    {
+      "id": "10-spreadsheet",
+      "num": 10,
+      "title": "엑셀 / 구글 협업 자동화",
+      "subtitle": "반복·누락·중복·수식화를 한 번에 점검",
+      "target": "Gemini / Google",
+      "gemUrl": "https://gemini.google.com/",
+      "file": "chapters/10-spreadsheet.html"
+    },
+    {
+      "id": "11-facility",
+      "num": 11,
+      "title": "시설자료 / 도면 활용",
+      "subtitle": "도면 PDF → 공간·층·설비·공사 범위 표",
+      "target": "NotebookLM / Gemini",
+      "gemUrl": "https://notebooklm.google.com/",
+      "file": "chapters/11-facility.html"
+    }
+  ],
+  "_chapter_template": {
+    "id": "슬러그 (예: 12-new-chapter)",
+    "num": "강의 순서 번호",
+    "title": "챕터 제목 (한 줄)",
+    "subtitle": "한 줄 부제",
+    "target": "Gemini | NotebookLM | ChatGPT 등",
+    "gemUrl": "복사 후 자동으로 열릴 새 창 URL (Gemini 홈 또는 NotebookLM 홈)",
+    "file": "chapters/{id}.html"
+  }
+}

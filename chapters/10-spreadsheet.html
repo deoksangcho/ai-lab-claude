@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>챕터 10 · 엑셀 / 구글 협업 자동화</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="site">
+    <a href="../index.html">
+      <div class="site-title"></div>
+    </a>
+    <div class="site-meta"></div>
+  </header>
+
+  <!-- 챕터 헤드 -->
+  <section class="chapter-head">
+    <div class="ch-num">10</div>
+    <div class="ch-title">
+      <h1>엑셀 / 구글 협업<br>자동화</h1>
+      <p class="lede">엑셀 정리, 구글 폼 취합, 공동 문서 작업을 AI와 함께 설계합니다. 반복되는 부분과 수식으로 자동화할 수 있는 부분을 먼저 찾아낸 뒤, 따라 할 수 있는 절차를 받아 적용해 봅니다.</p>
+    </div>
+  </section>
+
+  <div class="chips">
+    <span class="chip">Gemini / Google</span>
+    <span class="chip-light">강의안 118–143쪽 · 12분 · 보통 · 개인정보 주의</span>
+  </div>
+
+  <!-- 준비물 -->
+  <div class="example">
+    <div class="example-title">실습 전 준비물</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>자료</th><th>형식</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>업무용 엑셀 또는 취합 양식</td><td>XLSX</td><td>실제 자료 대신 마스킹 샘플로 진행</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 프롬프트 카드 -->
+  <div class="sec-head">프롬프트 · 한 번 클릭으로 실행</div>
+  <div class="prompt-card">
+    <div class="prompt-head">
+      <span class="label">PROMPT.MD</span>
+      <button
+        class="run-btn"
+        data-prompt-target="#prompt-10"
+        data-gem-url="https://gemini.google.com/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span class="btn-text">복사 + Gemini 열기</span>
+      </button>
+    </div>
+<pre class="prompt-body" id="prompt-10">첨부한 엑셀 파일을 분석해 주세요.
+반복 작업, 누락 데이터, 중복 데이터, 수식으로 자동화할 수 있는 부분을 찾아 정리하고, 업무 담당자가 따라 할 수 있는 개선 절차를 제안해 주세요.
+가능하면 새 시트 구성안, 필요한 수식, 검증 방법까지 함께 알려 주세요.</pre>
+  </div>
+
+  <!-- 결과 예시 -->
+  <div class="example">
+    <div class="example-title">이런 결과가 나오면 정상이에요</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>점검 항목</th><th>확인 방법</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>중복·누락·수식화 가능 항목이 구분되나요?</td><td>세 개 카테고리로 표가 나뉘는지 확인</td></tr>
+          <tr><td>개인정보 업로드 위험을 줄였나요?</td><td>마스킹 안내 또는 개인정보 컬럼 분리 권고가 있는지 확인</td></tr>
+          <tr><td>따라 할 수 있는 절차가 나오나요?</td><td>"새 시트를 만든다 → 수식 입력 → 검증" 순으로 단계별 명시</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 트러블슈팅 -->
+  <div class="troubleshoot">
+    <div class="troubleshoot-title">잘 안 될 때는</div>
+    <ul>
+      <li>분석이 너무 일반적이면 "내가 쓰는 시트의 컬럼명을 그대로 사용해 구체적인 수식과 셀 주소(예: =SUMIF(B:B, ...))를 적어 주세요"를 보강합니다.</li>
+      <li>구글 폼·시트로 옮기고 싶다면 "이 양식을 구글 폼 + 시트 조합으로 다시 설계해 주세요. 답변 시트의 컬럼과 자동화 흐름까지 알려 주세요"를 덧붙입니다.</li>
+      <li><strong>개인정보 주의</strong> — 실제 학생·학부모·위원 데이터는 외부 AI에 그대로 올리지 말고, 컬럼명만 유지한 마스킹본 또는 가상 샘플로 실습합니다.</li>
+      <li>새 창이 안 열리면 브라우저 팝업 차단을 잠시 해제하고 다시 눌러 주세요.</li>
+    </ul>
+  </div>
+
+  <!-- 진행도 -->
+  <div class="progress">
+    <input type="checkbox" id="done-10" data-progress-key="10-spreadsheet" />
+    <label for="done-10">이 챕터 실습 완료</label>
+  </div>
+
+  <!-- 챕터 네비게이션 -->
+  <nav class="chapter-nav">
+    <a href="09-hdd-serial.html" class="prev">
+      <div class="nav-label">← PREV / 9</div>
+      <div class="nav-title">불용품 HDD 시리얼 정리</div>
+    </a>
+    <a href="11-facility.html" class="next">
+      <div class="nav-label">NEXT / 11 →</div>
+      <div class="nav-title">시설자료 / 도면 활용</div>
+    </a>
+  </nav>
+
+  <footer class="site">
+    <div class="site-footer-note"></div>
+    <div class="qr-placeholder" aria-label="QR 자리"></div>
+  </footer>
+
+</div>
+
+<script src="../assets/site-config.js"></script>
+<script src="../assets/chapter.js"></script>
+</body>
+</html>

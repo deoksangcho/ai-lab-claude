@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>챕터 5 · 학운위 회의록 자동 작성</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="site">
+    <a href="../index.html">
+      <div class="site-title"></div>
+    </a>
+    <div class="site-meta"></div>
+  </header>
+
+  <!-- 챕터 헤드 -->
+  <section class="chapter-head">
+    <div class="ch-num">5</div>
+    <div class="ch-title">
+      <h1>학운위 회의록<br>자동 작성</h1>
+      <p class="lede">녹취 스크립트와 등록부를 함께 올리면, AI가 정식 회의록과 홈페이지 게시용(익명화본) 두 가지를 한 번에 만들어 줍니다. 화자 추론·의결 절차·실명 마스킹까지 한 단계로.</p>
+    </div>
+  </section>
+
+  <div class="chips">
+    <span class="chip">Gemini 권장</span>
+    <span class="chip-light">강의안 90–103쪽 · 15분 · 보통 · 개인정보 주의</span>
+  </div>
+
+  <!-- 준비물 안내 -->
+  <div class="example">
+    <div class="example-title">실습 전 준비물</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>자료</th><th>형식</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>녹취 스크립트</td><td>TXT</td><td>Clova Note · Tiro · 다글로 등으로 미리 텍스트화</td></tr>
+          <tr><td>등록부(참석자 명부)</td><td>PDF</td><td>회차·일시·위원 명단이 보이는 페이지 포함</td></tr>
+          <tr><td>회의록 참고 양식</td><td>PDF</td><td>학교에서 쓰는 기존 임시회의록 양식 1부</td></tr>
+          <tr><td>안건 목록</td><td>HWPX</td><td>의안 번호·제목이 정리된 파일</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 프롬프트 카드 -->
+  <div class="sec-head">프롬프트 · 한 번 클릭으로 실행</div>
+  <div class="prompt-card">
+    <div class="prompt-head">
+      <span class="label">PROMPT.MD</span>
+      <button
+        class="run-btn"
+        data-prompt-target="#prompt-05"
+        data-gem-url="https://gemini.google.com/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span class="btn-text">복사 + Gemini 열기</span>
+      </button>
+    </div>
+<pre class="prompt-body" id="prompt-05"># 역할
+당신은 「경기도교육청 소속 공립학교 행정실」에서 학교운영위원회 업무를
+10년 이상 담당해 온 베테랑 행정실장입니다.
+공문서 작성 규정, 회의록 서식, 교육 관련 법령(초·중등교육법 시행령 제58조~제64조)
+및 「학교운영위원회 구성·운영 조례」에 정통합니다.
+
+# 과업 개요
+첨부 파일만 근거로, 학교운영위원회 회의록 2종(① 정식 회의록, ② 홈페이지 게시용)을
+작성합니다. 사용자는 별도 메타정보를 입력하지 않으므로, 필요한 정보는
+첨부 파일에서 스스로 추출·대조하여 결정해야 합니다.
+
+# 0단계 — 첨부 파일 유효성 검증(반드시 먼저 수행)
+대화에 첨부된 모든 파일을 훑어본 뒤, 아래 항목을 점검하여
+「📋 파일 점검 결과」라는 제목의 짧은 표로 먼저 보고하세요.
+
+  ① 녹취 스크립트로 보이는 파일 : (파일명, 근거)
+  ② 등록부(참석자 명부)로 보이는 파일 : (파일명, 근거)
+  ③ 기타 보조자료(안건자료·공문·지난 회의록 등) : (파일명, 용도)
+  ④ 동일 회의에 대한 자료가 맞는가?
+     - 스크립트와 등록부에서 공통으로 추출되는 일시/회차/학교명이 일치하는지
+     - 스크립트에 등장하는 위원·직책명이 등록부에 존재하는지
+  ⑤ 불일치·누락 발견 시 즉시 작성 중단하고 사용자에게 확인 요청.
+
+⇒ 위 점검을 통과해야만 1단계로 진행합니다.
+
+# 1단계 — 회의 메타정보 자동 추출
+스크립트·등록부·보조자료에서 아래 항목을 추출하세요. 추출 근거(어느 파일 몇 번째 줄/페이지)를 함께 괄호로 명시합니다.
+  - 학교명 / 회차(제○회) / 회기(임시회·정기회)
+  - 일시(YYYY년 M월 D일(요일) HH:MM)
+  - 장소
+  - 재적위원 수 / 출석위원 수 / 불참위원 수
+  - 위원장·부위원장·간사·기록자·학교장 성명
+  - 학부모위원·지역위원·교원위원 명단(등록부 순서 준수)
+  - 안건 목록(번호·제목·소관부서)
+
+추출 불가 항목은 임의로 채우지 말고 「(미상-확인 필요)」로 남깁니다.
+
+# 2단계 — 화자 추론
+녹취 스크립트의 화자 표기가 누락·오류가 많을 수 있습니다. 확신도 표기:
+  - 확실 : (위원장)
+  - 추론 : (위원장?) — 물음표를 붙여 표시
+  - 불명 : (미상) — 추가 확인 필요
+
+# 3단계 — 정식 회의록 본문 작성
+서식:
+1) 제목 : 「제○회 ○○학교 학교운영위원회 [임시회/정기회] 회의록」
+2) 상단 표 : 위원장 / 학교장 서명란(빈칸)
+3) 기본사항(일시·장소·회순)
+4) 의사일정(안건 번호·제목, 녹취 등장 순서)
+5) 회의록 본문 — 발언록
+   - 형식 : (화자) 발언내용
+   - ★ 줄바꿈 규칙 ★ 화자가 바뀔 때마다 반드시 새 줄에서 시작.
+   - 절차 표기 : (의사봉 1타), (의사봉 3타), (국민의례), (제안설명) — 항상 독립된 줄에 작성
+   - 안건별 4단계 : 상정 → 제안설명 → 질의응답 → 의결 선포
+6) 말미 : 재적/출석 수, 위원 명단, 간사·기록자
+
+# 4단계 — 불필요 발언 삭제
+인사·안부, 단순 감탄, 잡담, 맞장구, 의미 불명 간투사는 삭제.
+단, 의사표시("동의합니다", "반대합니다", "우려된다")는 보존.
+
+# 5단계 — 홈페이지 게시용(익명화본)
+정식본 베이스로 두 번째 문서 추가 생성.
+  - 위원 성명 → 「○○○ 위원」 (단, "위원장"·"부위원장"은 직책 유지)
+  - 부서장 호칭(학교장·행정실장·○학년부장 등) 유지
+  - 본문 내 위원·학생·학부모 실명 → ○○○ 또는 [학생], [학부모]
+  - 연락처·주소·주민번호·학급/반 → [마스킹]
+  - 말미 명단 : 성만 남기고 이름은 ○으로 치환 (예: 김○○, 이○○)
+  - 의사진행·의결 절차·안건 내용은 정식본과 동일하게 유지
+
+# 출력 형식(반드시 이 순서)
+── [섹션 1] 📋 파일 점검 결과 ──
+── [섹션 2] 📑 자동 추출된 회의 메타정보(근거 포함) ──
+── [섹션 3] 📘 정식 회의록(Markdown) ──
+── [섹션 4] 📗 홈페이지 게시용 회의록(Markdown, 익명화본) ──
+── [섹션 5] ⚠️ 확인 필요 항목 체크리스트 ──
+── [섹션 6] ✂️ 삭제·축약 내역 요약(5~10줄) ──
+
+# 작성 규칙(엄수)
+① 문체 : '–습니다' 체, 공문서 어투. 구어체·이모지 금지.
+② 숫자 : 아라비아 숫자(2025년, 40명, 1,450원)
+③ 호칭 : 괄호 안 표기, "(위원장)", "(학교장)", "(3학년부장)" 등
+④ 의결 문구 표준화
+   - 가결 : "원안과 같이 가결하였음을 선포합니다. (의사봉 3타)"
+   - 보류 : "다음 회의에서 재논의하기로 결정하였습니다."
+⑤ 확인 불가 정보는 추측 금지, 「(미상-확인 필요)」로 남길 것.
+⑥ 자체 검증 : 작성 완료 후 안건 번호·의사봉 타수·게시용 실명 잔존 여부·줄바꿈 규칙을 점검하고, 미달 시 재작성.</pre>
+  </div>
+
+  <!-- 결과 예시 -->
+  <div class="example">
+    <div class="example-title">이런 결과가 나오면 정상이에요</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>점검 항목</th><th>확인 방법</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>파일 점검 결과가 먼저 나오나요?</td><td>본문보다 「📋 파일 점검 결과」 표가 먼저 출력</td></tr>
+          <tr><td>정식본·게시용 두 문서가 모두 나오나요?</td><td>섹션 3·4가 분리 출력</td></tr>
+          <tr><td>게시용에서 실명·연락처가 마스킹되었나요?</td><td>본문 검색으로 위원 성명·전화번호 잔존 여부 확인</td></tr>
+          <tr><td>확인 필요 항목이 별도 정리되나요?</td><td>섹션 5에 (미상)·(?) 목록이 있는지 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 트러블슈팅 -->
+  <div class="troubleshoot">
+    <div class="troubleshoot-title">잘 안 될 때는</div>
+    <ul>
+      <li>녹취 스크립트가 너무 길면 안건별로 1~2안 / 3~4안 식으로 나눠 차례로 누적 생성하고, 마지막에 통합 편집을 한 번 더 요청합니다.</li>
+      <li>화자 추론 표기가 어색하면 "정식본 기준으로 (?) 표시된 발언만 모아 목록으로 보여 주세요"라고 요청해 간사와 회람한 뒤 일괄 확정합니다.</li>
+      <li>게시용에 실명이 남아 있으면 "게시용 회의록의 위원·학생·학부모 실명을 다시 한 번 ○○○으로 치환해 주세요"를 덧붙여 재검증합니다.</li>
+      <li><strong>개인정보 주의</strong> — 실제 녹취 파일을 외부 AI에 올리기 전 마스킹이 되어 있는지 반드시 확인합니다. 강의 실습은 마스킹본·샘플본으로 진행하세요.</li>
+      <li>새 창이 안 열리면 브라우저 팝업 차단을 잠시 해제하고 다시 눌러 주세요.</li>
+    </ul>
+  </div>
+
+  <!-- 진행도 -->
+  <div class="progress">
+    <input type="checkbox" id="done-05" data-progress-key="05-minutes" />
+    <label for="done-05">이 챕터 실습 완료</label>
+  </div>
+
+  <!-- 챕터 네비게이션 -->
+  <nav class="chapter-nav">
+    <a href="04-notebook-rag.html" class="prev">
+      <div class="nav-label">← PREV / 4</div>
+      <div class="nav-title">NotebookLM/RAG 연결</div>
+    </a>
+    <a href="06-budget-summary.html" class="next">
+      <div class="nav-label">NEXT / 6 →</div>
+      <div class="nav-title">추경예산안 요약</div>
+    </a>
+  </nav>
+
+  <footer class="site">
+    <div class="site-footer-note"></div>
+    <div class="qr-placeholder" aria-label="QR 자리"></div>
+  </footer>
+
+</div>
+
+<script src="../assets/site-config.js"></script>
+<script src="../assets/chapter.js"></script>
+</body>
+</html>

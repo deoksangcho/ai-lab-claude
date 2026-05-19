@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>챕터 7 · 예산신청서 작성</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="site">
+    <a href="../index.html">
+      <div class="site-title"></div>
+    </a>
+    <div class="site-meta"></div>
+  </header>
+
+  <!-- 챕터 헤드 -->
+  <section class="chapter-head">
+    <div class="ch-num">7</div>
+    <div class="ch-title">
+      <h1>예산신청서 작성</h1>
+      <p class="lede">견적서와 참고 신청서를 함께 올리면, AI가 기존 신청서의 번호 체계·문체·산출기초 표현을 그대로 따라 소규모 교육환경개선사업 신청서를 작성해 줍니다.</p>
+    </div>
+  </section>
+
+  <div class="chips">
+    <span class="chip">Gemini 권장</span>
+    <span class="chip-light">강의안 71–75쪽 · 실습자료 03 · 10분 · 쉬움</span>
+  </div>
+
+  <!-- 준비물 -->
+  <div class="example">
+    <div class="example-title">실습 전 준비물</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>자료</th><th>형식</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>참고 신청서</td><td>PDF</td><td>학교에서 작년 또는 다른 학교가 제출한 표본</td></tr>
+          <tr><td>공사 견적서</td><td>PDF</td><td>업체에서 받은 산출내역 포함 견적서</td></tr>
+          <tr><td>신청서 양식</td><td>HWPX</td><td>학교명·일자가 비어 있는 빈 양식</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 프롬프트 카드 -->
+  <div class="sec-head">프롬프트 · 한 번 클릭으로 실행</div>
+  <div class="prompt-card">
+    <div class="prompt-head">
+      <span class="label">PROMPT.MD</span>
+      <button
+        class="run-btn"
+        data-prompt-target="#prompt-07"
+        data-gem-url="https://gemini.google.com/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span class="btn-text">복사 + Gemini 열기</span>
+      </button>
+    </div>
+<pre class="prompt-body" id="prompt-07"># 역할
+당신은 학교 교육환경개선사업 예산 신청서를 작성하는 교육행정 문서 전문가입니다.
+기존 신청서 양식에서 분석된 번호 체계, 기호 사용 방식, 문체와 형식을 유지하면서 신청서를 작성합니다.
+
+# 입력자료
+- 기존 참고신청서
+- 공사 견적서 또는 산출내역서
+- 작성 대상 사업 설명
+
+# 과업
+학교의 노후화된 복도 개선을 위한 예산신청서를 작성합니다.
+학교현황 및 최근 3년간 유사 사업 지원현황은 작성하지 않습니다.
+사업비는 전액 신청액(교육청)란에 작성합니다.
+견적서를 근거로 산출기초를 최대한 세부적으로 나눠 작성합니다.
+
+# 강조할 상황
+한정된 교육청 예산 안에서 여러 학교가 신청하는 상황이므로, 우리 학교의 예산 필요성과 학생 안전, 교육환경 개선 효과가 분명히 드러나야 합니다.
+
+# 출력
+기존 양식의 구조를 유지한 완성본 형태로 작성해 주세요.
+근거자료에서 확인되지 않는 수치나 사실은 임의로 만들지 말고 확인 필요로 표시해 주세요.</pre>
+  </div>
+
+  <!-- 결과 예시 -->
+  <div class="example">
+    <div class="example-title">이런 결과가 나오면 정상이에요</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>점검 항목</th><th>확인 방법</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>기존 양식의 번호와 문체를 유지하나요?</td><td>참고 신청서와 본문 번호·기호가 동일한지 비교</td></tr>
+          <tr><td>견적서 금액을 임의로 바꾸지 않았나요?</td><td>산출기초 합계와 견적서 합계 검산</td></tr>
+          <tr><td>사업 필요성과 기대효과가 분명한가요?</td><td>"왜 우리 학교가 우선되어야 하는지" 문장 한두 줄 이상</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 트러블슈팅 -->
+  <div class="troubleshoot">
+    <div class="troubleshoot-title">잘 안 될 때는</div>
+    <ul>
+      <li>학교 명·일자·금액이 견적서와 어긋나면 "견적서 ↔ 신청서의 학교명·일자·합계가 일치하는지 다시 확인하고 어긋난 항목을 표로 알려 주세요"를 추가 요청합니다.</li>
+      <li>본문이 추상적이면 "산출기초를 견적서 항목 하나 단위까지 펼쳐서 작성해 주세요"라고 보강합니다.</li>
+      <li>결과가 너무 길면 "한 화면에 들어가도록 핵심만 남기고 설명 문장은 줄여 주세요"를 덧붙입니다.</li>
+      <li>새 창이 안 열리면 브라우저 팝업 차단을 잠시 해제하고 다시 눌러 주세요.</li>
+    </ul>
+  </div>
+
+  <!-- 진행도 -->
+  <div class="progress">
+    <input type="checkbox" id="done-07" data-progress-key="07-budget-request" />
+    <label for="done-07">이 챕터 실습 완료</label>
+  </div>
+
+  <!-- 챕터 네비게이션 -->
+  <nav class="chapter-nav">
+    <a href="06-budget-summary.html" class="prev">
+      <div class="nav-label">← PREV / 6</div>
+      <div class="nav-title">추경예산안 요약</div>
+    </a>
+    <a href="08-ocr-items.html" class="next">
+      <div class="nav-label">NEXT / 8 →</div>
+      <div class="nav-title">영수증 OCR 물품내역</div>
+    </a>
+  </nav>
+
+  <footer class="site">
+    <div class="site-footer-note"></div>
+    <div class="qr-placeholder" aria-label="QR 자리"></div>
+  </footer>
+
+</div>
+
+<script src="../assets/site-config.js"></script>
+<script src="../assets/chapter.js"></script>
+</body>
+</html>

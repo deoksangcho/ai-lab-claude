@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="site">
+    <div class="site-title"></div>
+    <div class="site-meta"></div>
+  </header>
+
+  <section class="hero">
+    <h1>맞춤설정부터 시설자료까지<br><em>11개 실습 챕터</em></h1>
+    <p class="hero-lede">각 챕터의 큰 버튼을 한 번 누르면 프롬프트가 자동으로 복사되고, 해당 챕터에 맞는 Gemini 또는 NotebookLM 새 탭이 열립니다. 새 탭에서 Ctrl+V로 붙여넣고 결과만 확인하세요.</p>
+    <p class="chips">
+      <a class="chip" data-lecture-link href="#" download hidden>
+        <span class="lecture-label">강의안 PDF 다운받기</span>
+      </a>
+    </p>
+  </section>
+
+  <div class="sec-head">챕터 목록</div>
+  <nav class="chapter-list" id="chapter-list">
+    <!-- 챕터 카드들이 JS로 채워집니다 -->
+  </nav>
+
+  <footer class="site">
+    <div class="site-footer-note"></div>
+    <div class="qr-placeholder" aria-label="QR 자리"></div>
+  </footer>
+
+</div>
+
+<script src="assets/site-config.js"></script>
+<script src="assets/chapter.js"></script>
+<script>
+  // chapters.json을 불러와 목록 렌더
+  fetch('data/chapters.json')
+    .then(r => r.json())
+    .then(data => {
+      const list = document.getElementById('chapter-list');
+      data.chapters.forEach(ch => {
+        const a = document.createElement('a');
+        a.href = ch.file;
+        a.dataset.progressKey = ch.id;
+        a.innerHTML = `
+          <span class="num">${ch.num}</span>
+          <div class="meta">
+            <span class="title">${ch.title}</span>
+            <span class="subtitle">${ch.subtitle || ''}</span>
+          </div>
+          <span class="target">${ch.target || ''}</span>
+        `;
+        list.appendChild(a);
+      });
+      // 완료 표시 재적용
+      const all = JSON.parse(localStorage.getItem('suwon-ai-progress') || '{}');
+      list.querySelectorAll('a[data-progress-key]').forEach(a => {
+        if (all[a.dataset.progressKey]) {
+          a.style.opacity = '0.65';
+          const t = a.querySelector('.title');
+          if (t) t.style.textDecoration = 'line-through';
+        }
+      });
+    })
+    .catch(e => {
+      document.getElementById('chapter-list').innerHTML =
+        '<p style="padding:18px; color:var(--ink-soft);">챕터 목록을 불러오지 못했습니다. <code>python -m http.server</code>로 로컬 서버에서 열어 주세요. (file:// 로는 fetch가 막힙니다)</p>';
+    });
+</script>
+</body>
+</html>

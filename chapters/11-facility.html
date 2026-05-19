@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>챕터 11 · 시설자료 / 도면 활용</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="site">
+    <a href="../index.html">
+      <div class="site-title"></div>
+    </a>
+    <div class="site-meta"></div>
+  </header>
+
+  <!-- 챕터 헤드 -->
+  <section class="chapter-head">
+    <div class="ch-num">11</div>
+    <div class="ch-title">
+      <h1>시설자료 / 도면 활용</h1>
+      <p class="lede">석면 해체, 리모델링, 냉난방 개선 등으로 쌓인 도면 PDF와 시설자료. NotebookLM에 소스로 넣어 두면 공간명·층·주요 설비·공사 범위가 표 한 장으로 정리됩니다.</p>
+    </div>
+  </section>
+
+  <div class="chips">
+    <span class="chip">NotebookLM / Gemini</span>
+    <span class="chip-light">강의안 144–150쪽 · 10분 · 보통</span>
+  </div>
+
+  <!-- 준비물 -->
+  <div class="example">
+    <div class="example-title">실습 전 준비물</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>자료</th><th>형식</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>도면 또는 시설 관련 자료</td><td>PDF</td><td>설계도면, 공사 내역서, 점검 보고서 등</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 프롬프트 카드 -->
+  <div class="sec-head">프롬프트 · 한 번 클릭으로 실행</div>
+  <div class="prompt-card">
+    <div class="prompt-head">
+      <span class="label">PROMPT.MD</span>
+      <button
+        class="run-btn"
+        data-prompt-target="#prompt-11"
+        data-gem-url="https://notebooklm.google.com/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span class="btn-text">복사 + NotebookLM 열기</span>
+      </button>
+    </div>
+<pre class="prompt-body" id="prompt-11">첨부한 도면 또는 시설 관련 PDF를 분석해 주세요.
+학교 시설 관리자가 활용할 수 있도록 공간명, 층, 주요 설비, 공사 범위, 확인이 필요한 항목을 표로 정리해 주세요.
+도면에서 확인되지 않는 내용은 추정하지 말고 확인 필요로 표시해 주세요.</pre>
+  </div>
+
+  <!-- 결과 예시 -->
+  <div class="example">
+    <div class="example-title">이런 결과가 나오면 정상이에요</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>점검 항목</th><th>확인 방법</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>도면 근거와 확인 필요 항목이 분리되나요?</td><td>표 옆 비고에 "원본 미상", "확인 필요" 같은 표기 확인</td></tr>
+          <tr><td>공간명·층·설비·공사 범위가 표로 나오나요?</td><td>4개 열이 모두 있는지 확인</td></tr>
+          <tr><td>추정 내용을 사실처럼 쓰지 않나요?</td><td>"OO으로 추정됨" 같은 임의 단정이 없는지 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 트러블슈팅 -->
+  <div class="troubleshoot">
+    <div class="troubleshoot-title">잘 안 될 때는</div>
+    <ul>
+      <li>NotebookLM에 PDF를 먼저 [소스 추가]로 넣은 뒤에 프롬프트를 붙여 넣어야 답변이 자료 근거로 나옵니다. 소스가 없으면 일반 추정이 됩니다.</li>
+      <li>여러 도면을 같이 올렸을 때 어떤 도면이 근거인지 헷갈리면 "각 행의 비고 컬럼에 근거 파일명을 함께 적어 주세요"를 추가합니다.</li>
+      <li>결과 표를 그대로 시트로 옮기려면 NotebookLM 우하단 [Sheets로 내보내기]를 누르거나, 표를 드래그해 Ctrl+C → 시트에 Ctrl+V 하면 됩니다.</li>
+      <li>새 창이 안 열리면 브라우저 팝업 차단을 잠시 해제하고 다시 눌러 주세요.</li>
+    </ul>
+  </div>
+
+  <!-- 진행도 -->
+  <div class="progress">
+    <input type="checkbox" id="done-11" data-progress-key="11-facility" />
+    <label for="done-11">이 챕터 실습 완료</label>
+  </div>
+
+  <!-- 챕터 네비게이션 -->
+  <nav class="chapter-nav">
+    <a href="10-spreadsheet.html" class="prev">
+      <div class="nav-label">← PREV / 10</div>
+      <div class="nav-title">엑셀/구글 협업 자동화</div>
+    </a>
+    <a href="../index.html" class="next">
+      <div class="nav-label">BACK →</div>
+      <div class="nav-title">전체 챕터 목록</div>
+    </a>
+  </nav>
+
+  <footer class="site">
+    <div class="site-footer-note"></div>
+    <div class="qr-placeholder" aria-label="QR 자리"></div>
+  </footer>
+
+</div>
+
+<script src="../assets/site-config.js"></script>
+<script src="../assets/chapter.js"></script>
+</body>
+</html>

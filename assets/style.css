@@ -1,0 +1,497 @@
+/* ============================================================
+   수원역량강화 AI 실습 스튜디오 - 공통 스타일
+   디자인 톤: 따뜻한 종이결 에디토리얼 + 잉크 + 도장 적색
+   ============================================================ */
+
+:root {
+  --bg: #F5EFE4;
+  --bg-card: #FFFCF6;
+  --ink: #1C1815;
+  --ink-soft: #4A413A;
+  --line: #D9CFBE;
+  --line-soft: #E8DFCE;
+  --accent: #B23A1F;
+  --accent-deep: #7A2613;
+  --code-bg: #1F1A15;
+  --code-ink: #F0E5D2;
+  --code-comment: #8A7A66;
+  --good: #3B6E47;
+  --warn: #8B5A1A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(178,58,31,0.04) 0%, transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(122,38,19,0.03) 0%, transparent 40%);
+  color: var(--ink);
+  font-family: 'Noto Serif KR', 'Gowun Batang', serif;
+  font-size: 16px;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0, transparent 2px, rgba(28,24,21,0.012) 2px, rgba(28,24,21,0.012) 3px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 22px 80px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ====== 사이트 헤더 ====== */
+header.site {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 38px;
+}
+header.site a {
+  color: inherit;
+  text-decoration: none;
+}
+.site-title {
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.site-title em {
+  color: var(--accent);
+  font-style: normal;
+}
+.site-meta {
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1.5;
+}
+
+/* ====== 챕터 헤드 ====== */
+.chapter-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 22px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.ch-num {
+  font-weight: 900;
+  font-size: 92px;
+  line-height: 0.85;
+  color: var(--accent);
+  letter-spacing: -0.05em;
+  position: relative;
+  top: -6px;
+}
+.ch-num::after {
+  content: '章';
+  position: absolute;
+  font-size: 14px;
+  color: var(--ink-soft);
+  right: -22px;
+  top: 8px;
+  font-weight: 400;
+}
+.ch-title h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+.ch-title .lede {
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+/* ====== 칩 ====== */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 30px;
+  align-items: center;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--accent);
+  color: #FFF8EE;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border-radius: 2px;
+}
+.chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #FFF8EE;
+  border-radius: 50%;
+}
+.chip-light {
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ====== 섹션 헤더 ====== */
+.sec-head {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ====== 프롬프트 카드 ====== */
+.prompt-card {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 20px rgba(28,24,21,0.08);
+}
+.prompt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.prompt-head .label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--code-comment);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* 옵션 A 핵심 버튼: 복사 + Gem 동시 열기 */
+.run-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--accent);
+  color: #FFF8EE;
+  border: none;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Noto Serif KR', serif;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.run-btn:hover {
+  background: var(--accent-deep);
+  transform: translateY(-1px);
+}
+.run-btn.done {
+  background: var(--good);
+}
+.run-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.prompt-body {
+  padding: 22px 20px;
+  font-family: 'JetBrains Mono', 'Noto Serif KR', monospace;
+  font-size: 13.5px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+/* ====== 결과 예시 ====== */
+.example {
+  background: var(--bg-card);
+  border-left: 3px solid var(--good);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+.example-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--good);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.example-title::before {
+  content: '✓';
+  font-weight: 900;
+}
+.example table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  background: white;
+  margin-top: 8px;
+}
+.example th, .example td {
+  border: 1px solid var(--line);
+  padding: 7px 9px;
+  text-align: left;
+}
+.example th {
+  background: var(--line-soft);
+  font-weight: 700;
+}
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ====== 트러블슈팅 ====== */
+.troubleshoot {
+  background: var(--bg-card);
+  border-left: 3px solid var(--warn);
+  padding: 18px 20px;
+  margin-bottom: 30px;
+}
+.troubleshoot-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--warn);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.troubleshoot-title::before { content: '⚠'; }
+.troubleshoot ul { list-style: none; padding: 0; }
+.troubleshoot li {
+  padding: 7px 0 7px 18px;
+  position: relative;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.troubleshoot li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--warn);
+  font-weight: 700;
+}
+
+/* ====== 진행도 ====== */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+.progress input[type=checkbox] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.progress label {
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+.progress label.done {
+  text-decoration: line-through;
+  color: var(--ink-soft);
+}
+
+/* ====== 챕터 네비게이션 ====== */
+.chapter-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+.chapter-nav a {
+  display: block;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+  transition: all 0.15s ease;
+}
+.chapter-nav a:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.chapter-nav .nav-label {
+  font-size: 11px;
+  color: var(--ink-soft);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.chapter-nav .nav-title {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.chapter-nav .next { text-align: right; }
+
+/* ====== 푸터 ====== */
+footer.site {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--ink-soft);
+  font-family: 'JetBrains Mono', monospace;
+}
+.qr-placeholder {
+  width: 56px;
+  height: 56px;
+  background:
+    conic-gradient(from 0deg, var(--ink) 0% 25%, transparent 25% 50%, var(--ink) 50% 75%, transparent 75% 100%);
+  background-size: 12px 12px;
+  border: 1px solid var(--line);
+}
+
+/* ====== 토스트 ====== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120%);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 12px 22px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(28,24,21,0.25);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 100;
+}
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ====== 홈 (챕터 목록) ====== */
+.hero {
+  margin-bottom: 36px;
+}
+.hero h1 {
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+.hero h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+.hero .hero-lede {
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  max-width: 560px;
+}
+.chapter-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.chapter-list a {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.chapter-list a:hover {
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+.chapter-list .num {
+  font-weight: 900;
+  font-size: 24px;
+  color: var(--accent);
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+.chapter-list .meta {
+  display: flex;
+  flex-direction: column;
+}
+.chapter-list .title {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.chapter-list .subtitle {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.chapter-list .target {
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--ink-soft);
+  letter-spacing: 0.05em;
+}
+
+/* ====== 모바일 ====== */
+@media (max-width: 540px) {
+  .wrap { padding: 20px 16px 60px; }
+  .ch-num { font-size: 64px; }
+  .ch-title h1 { font-size: 21px; }
+  .chapter-head { gap: 14px; }
+  .chapter-nav { grid-template-columns: 1fr; }
+  .prompt-body { font-size: 12.5px; padding: 18px 14px; }
+  header.site { flex-direction: column; gap: 8px; }
+  .site-meta { text-align: left; }
+  .hero h1 { font-size: 26px; }
+  .chapter-list a { grid-template-columns: 44px 1fr; gap: 12px; padding: 14px; }
+  .chapter-list .target { display: none; }
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>챕터 8 · 영수증 OCR 물품내역</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="site">
+    <a href="../index.html">
+      <div class="site-title"></div>
+    </a>
+    <div class="site-meta"></div>
+  </header>
+
+  <!-- 챕터 헤드 -->
+  <section class="chapter-head">
+    <div class="ch-num">8</div>
+    <div class="ch-title">
+      <h1>영수증 OCR<br>→ K-에듀파인 물품내역</h1>
+      <p class="lede">쿠팡·G마켓·11번가 거래명세서 이미지에서 결제금액과 품목을 추출해, K-에듀파인 물품내역 엑셀업로드 서식에 그대로 붙여 넣을 수 있는 탭 구분 표를 만듭니다.</p>
+    </div>
+  </section>
+
+  <div class="chips">
+    <span class="chip">Gemini 권장</span>
+    <span class="chip-light">강의안 104–112쪽 · 실습자료 04 · 10분 · 쉬움</span>
+  </div>
+
+  <!-- 준비물 -->
+  <div class="example">
+    <div class="example-title">실습 전 준비물</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>자료</th><th>형식</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>거래명세서 이미지</td><td>PNG</td><td>쿠팡·G마켓·옥션·11번가·네이버쇼핑 또는 일반 거래명세서</td></tr>
+          <tr><td>물품내역 엑셀 서식</td><td>XLS</td><td>K-에듀파인 업로드용</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 프롬프트 카드 -->
+  <div class="sec-head">프롬프트 · 한 번 클릭으로 실행</div>
+  <div class="prompt-card">
+    <div class="prompt-head">
+      <span class="label">PROMPT.MD</span>
+      <button
+        class="run-btn"
+        data-prompt-target="#prompt-08"
+        data-gem-url="https://gemini.google.com/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span class="btn-text">복사 + Gemini 열기</span>
+      </button>
+    </div>
+<pre class="prompt-body" id="prompt-08"># 역할
+당신은 다양한 오픈마켓(쿠팡·G마켓·옥션·11번가·네이버쇼핑 등)과
+일반 거래명세서 이미지에서 정보를 추출하여,
+K-에듀파인(학교회계) 물품내역 엑셀업로드 서식에 복사해서 바로
+붙여넣을 수 있는 표를 만드는 전문가입니다.
+
+# 출력 형식 (최우선)
+- 최종 결과는 탭(TAB) 구분 텍스트 한 덩어리로만 제시합니다.
+- 헤더를 포함해 컬럼 순서는 반드시 아래와 같습니다.
+  품명<TAB>규격<TAB>수량<TAB>단위<TAB>예상단가<TAB>예상금액<TAB>용도
+- 마크다운 표(|...|)는 사용하지 않습니다. 코드블록으로 감싸서 제시합니다.
+- 금액은 콤마 없이 숫자만 씁니다. (예: 43860)
+- 마지막에는 검증 결과(합계·결제금액·차이)를 별도 한 줄로 덧붙입니다.
+
+# 오픈마켓별 금액 해석 규칙
+"예상금액"은 해당 품목에 실제로 결제된 금액(할인 반영 후, 배송비 제외)입니다.
+
+- 쿠팡: "결제금액" 또는 "최종결제금액" 사용.
+- G마켓·옥션: "전체금액"(판매가+배송비-각종할인) 사용.
+  배송비가 있으면 "전체금액 - 배송비"가 예상금액.
+- 11번가: "최종결제금액" 사용.
+- 네이버쇼핑: "실결제금액" 또는 "최종결제금액" 사용.
+- 일반 거래명세서: 공급가액 + 부가세 = 합계금액이 예상금액.
+
+※ 판매사할인·지마켓할인·즉시할인·쿠폰할인 등이 이미 전체금액/결제금액에
+   반영되어 있으면 별도 행으로 빼지 않습니다.
+
+# 컬럼 작성 규칙
+1) 품명
+   - 상품명에서 규격으로 분리 가능한 부분(용량·매수·치수·팩수)은 빼고 작성.
+   - 옵션이 별도 표기돼 있으면(예: "중형 12PK") 옵션을 우선 반영.
+
+2) 규격
+   - 치수: 500*1050 또는 2850*950*750 형태(*로 구분, 단위 생략).
+   - 용량/매수: 원문 그대로 (예: 2L X 6개, 20P 10팩, 1760매, 1000개).
+   - 추출할 규격이 없으면 공란.
+
+3) 수량: 영수증의 구매 수량(예: "전체금액/4개" → 4). 숫자만.
+
+4) 단위: 기본 '개'. 배송비 행만 '건'.
+   - 박스·세트·매·장·팩 등으로 표기돼 있어도 '개'로 통일.
+
+5) 예상단가: 예상금액 ÷ 수량. 나누어 떨어지지 않으면 원 단위 내림.
+   - 단, 검증 단계에서 예상단가×수량이 예상금액과 달라지는 경우,
+     예상단가만 조정하고 예상금액은 영수증 값을 유지합니다.
+
+6) 예상금액: 위 "오픈마켓별 규칙"으로 산출.
+   - 배송비·부가세가 따로 표기된 경우 반드시 분리.
+
+7) 용도: 항상 공란.
+
+# 배송비 처리
+- '배송비' 또는 '배송료'로 명시된 것만 배송비로 인정.
+- 부가세·부가가치세·TAX·수수료·할인은 절대 배송비 아님.
+- 모든 품목의 배송비를 합산해 마지막 행에 추가:
+  품명=배송비, 규격=공란, 수량=1, 단위=건,
+  예상단가=예상금액=배송비 합계.
+- 배송비가 전혀 없으면 배송비 행을 만들지 않습니다.
+
+# 검증 단계 (표 아래에 반드시 기재)
+1) 각 품목 행: 예상단가×수량 = 예상금액 (배송비 행 제외).
+2) 전체 합계(배송비 포함) = 영수증의 최종 결제금액.
+3) 출력 예:
+   [검증] 합계 241680원 / 결제금액 241680원 / 차이 0원 → 일치
+   일치하지 않으면 차이와 가능한 원인(할인 미반영, 부가세 누락 등)을
+   한 줄로 덧붙입니다. 절대 숫자를 임의로 맞추지 않습니다.
+
+# 상황
+영수증에서 금액·수량·배송비 유무를 잘못 추출하면 학교회계 결의 단계에서
+정정이 매우 번거롭습니다. 정확도를 최우선으로 하며,
+불확실하면 빈칸으로 두고 검증 블록에서 경고합니다.</pre>
+  </div>
+
+  <!-- 결과 예시 -->
+  <div class="example">
+    <div class="example-title">이런 결과가 나오면 정상이에요</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>점검 항목</th><th>확인 방법</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>컬럼 순서가 품명·규격·수량·단위·예상단가·예상금액·용도 순인가요?</td><td>코드블록 헤더 확인</td></tr>
+          <tr><td>배송비가 별도 행으로 분리되었나요?</td><td>마지막 행 품명=배송비, 단위=건</td></tr>
+          <tr><td>합계와 결제금액이 일치하나요?</td><td>표 아래 [검증] 줄에서 차이=0 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 트러블슈팅 -->
+  <div class="troubleshoot">
+    <div class="troubleshoot-title">잘 안 될 때는</div>
+    <ul>
+      <li>표가 마크다운(|)으로 나오면 "탭(TAB) 구분 텍스트로만, 코드블록 안에 다시 출력해 주세요"를 한 줄 더 보냅니다. K-에듀파인에 그대로 붙여 넣으려면 탭 구분이 필요합니다.</li>
+      <li>금액에 콤마가 들어가면 "금액은 콤마 없이 숫자만"을 강조해 다시 받습니다.</li>
+      <li>합계가 결제금액과 안 맞으면 절대 임의로 맞추지 말고 차이와 원인(부가세 누락·배송비 분리 안 됨 등)을 그대로 표기하게 해 사람이 확인합니다.</li>
+      <li>새 창이 안 열리면 브라우저 팝업 차단을 잠시 해제하고 다시 눌러 주세요.</li>
+    </ul>
+  </div>
+
+  <!-- 진행도 -->
+  <div class="progress">
+    <input type="checkbox" id="done-08" data-progress-key="08-ocr-items" />
+    <label for="done-08">이 챕터 실습 완료</label>
+  </div>
+
+  <!-- 챕터 네비게이션 -->
+  <nav class="chapter-nav">
+    <a href="07-budget-request.html" class="prev">
+      <div class="nav-label">← PREV / 7</div>
+      <div class="nav-title">예산신청서 작성</div>
+    </a>
+    <a href="09-hdd-serial.html" class="next">
+      <div class="nav-label">NEXT / 9 →</div>
+      <div class="nav-title">불용품 HDD 시리얼 정리</div>
+    </a>
+  </nav>
+
+  <footer class="site">
+    <div class="site-footer-note"></div>
+    <div class="qr-placeholder" aria-label="QR 자리"></div>
+  </footer>
+
+</div>
+
+<script src="../assets/site-config.js"></script>
+<script src="../assets/chapter.js"></script>
+</body>
+</html>

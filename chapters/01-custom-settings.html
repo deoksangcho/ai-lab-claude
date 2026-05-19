@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>챕터 1 · 맞춤설정 세팅</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="site">
+    <a href="../index.html">
+      <div class="site-title"></div>
+    </a>
+    <div class="site-meta"></div>
+  </header>
+
+  <!-- 챕터 헤드 -->
+  <section class="chapter-head">
+    <div class="ch-num">1</div>
+    <div class="ch-title">
+      <h1>맞춤설정 세팅</h1>
+      <p class="lede">AI가 항상 같은 기본 태도로 답하도록, 한국어·검증·쉬운 설명을 기본값으로 잡아 두는 단계. 새로 대화를 열 때마다 같은 말을 반복하지 않게 됩니다.</p>
+    </div>
+  </section>
+
+  <div class="chips">
+    <span class="chip">ChatGPT / Gemini</span>
+    <span class="chip-light">강의안 60–65쪽 · 5분 · 쉬움</span>
+  </div>
+
+  <!-- 프롬프트 카드 -->
+  <div class="sec-head">프롬프트 · 한 번 클릭으로 실행</div>
+  <div class="prompt-card">
+    <div class="prompt-head">
+      <span class="label">PROMPT.MD</span>
+      <button
+        class="run-btn"
+        data-prompt-target="#prompt-01"
+        data-gem-url="https://gemini.google.com/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span class="btn-text">복사 + Gemini 열기</span>
+      </button>
+    </div>
+<pre class="prompt-body" id="prompt-01">답변은 특별한 요청이 없는 한 한국어로 해 주세요.
+전문가답게 대답하되, 근거가 없는 내용은 지어내지 말고 없다고 말해 주세요.
+과업 시작 전 최상의 결과물 기준을 스스로 세우고, 결과 생성 후 기준에 맞는지 자체 검증해 주세요.
+따뜻하고 친절하게 답변하되, 설명은 중학생도 이해할 수 있게 쉽게 풀어 주세요.
+Take a deep breath, and work on this step by step.</pre>
+  </div>
+
+  <!-- 결과 예시 -->
+  <div class="example">
+    <div class="example-title">이런 결과가 나오면 정상이에요</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>점검 항목</th><th>확인 방법</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>한국어로 답변하나요?</td><td>맞춤설정 저장 후 짧은 질문 하나 던져보기</td></tr>
+          <tr><td>모르는 내용은 모른다고 말하나요?</td><td>일부러 모를 만한 사실을 물어 보기</td></tr>
+          <tr><td>답변 전후 기준·검증을 언급하나요?</td><td>표 만들기·요약 같은 과업을 시켜 보기</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 트러블슈팅 -->
+  <div class="troubleshoot">
+    <div class="troubleshoot-title">잘 안 될 때는</div>
+    <ul>
+      <li>ChatGPT는 [설정] → [개인 맞춤 설정] → [사용자 지정], Gemini는 [설정] → [맞춤설정]에 위 문구를 통째로 붙여 넣습니다.</li>
+      <li>답변이 영어로 섞여 나오면 "다음 답변부터 한국어로만 답해 주세요"라고 한 번 더 강조한 뒤, 위 문구를 맞춤설정에 다시 저장해 보세요.</li>
+      <li>답변이 너무 장황하면 "업무에 바로 쓸 핵심만 남기고 설명은 최소화해 주세요"를 덧붙입니다.</li>
+      <li>새 창이 안 열리면 브라우저 팝업 차단을 잠시 해제하고 다시 눌러 주세요.</li>
+    </ul>
+  </div>
+
+  <!-- 진행도 -->
+  <div class="progress">
+    <input type="checkbox" id="done-01" data-progress-key="01-custom-settings" />
+    <label for="done-01">이 챕터 실습 완료</label>
+  </div>
+
+  <!-- 챕터 네비게이션 -->
+  <nav class="chapter-nav">
+    <a href="../index.html" class="prev">
+      <div class="nav-label">← BACK</div>
+      <div class="nav-title">전체 챕터 목록</div>
+    </a>
+    <a href="02-prompt-making.html" class="next">
+      <div class="nav-label">NEXT / 2 →</div>
+      <div class="nav-title">프롬프트 만들기</div>
+    </a>
+  </nav>
+
+  <footer class="site">
+    <div class="site-footer-note"></div>
+    <div class="qr-placeholder" aria-label="QR 자리"></div>
+  </footer>
+
+</div>
+
+<script src="../assets/site-config.js"></script>
+<script src="../assets/chapter.js"></script>
+</body>
+</html>

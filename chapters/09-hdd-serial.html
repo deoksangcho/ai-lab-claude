@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>챕터 9 · 불용품 HDD 시리얼 정리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="site">
+    <a href="../index.html">
+      <div class="site-title"></div>
+    </a>
+    <div class="site-meta"></div>
+  </header>
+
+  <!-- 챕터 헤드 -->
+  <section class="chapter-head">
+    <div class="ch-num">9</div>
+    <div class="ch-title">
+      <h1>불용품 HDD<br>시리얼 정리</h1>
+      <p class="lede">불용 처리할 본체 라벨과 HDD를 촬영 순서대로 올리면, AI가 본체 1대당 HDD 1~2개를 매칭해 시리얼넘버까지 정리된 엑셀 목록을 만들어 줍니다.</p>
+    </div>
+  </section>
+
+  <div class="chips">
+    <span class="chip">Gemini 권장</span>
+    <span class="chip-light">강의안 113–117쪽 · 실습자료 05 · 15분 · 보통 · 개인정보 주의</span>
+  </div>
+
+  <!-- 준비물 -->
+  <div class="example">
+    <div class="example-title">실습 전 준비물</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>자료</th><th>형식</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HDD 사진 묶음</td><td>JPG / PNG / HEIC</td><td>촬영 시각 순서대로, [라벨 → HDD 1~2장]을 반복해 찍은 사진</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 프롬프트 카드 -->
+  <div class="sec-head">프롬프트 · 한 번 클릭으로 실행</div>
+  <div class="prompt-card">
+    <div class="prompt-head">
+      <span class="label">PROMPT.MD</span>
+      <button
+        class="run-btn"
+        data-prompt-target="#prompt-09"
+        data-gem-url="https://gemini.google.com/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span class="btn-text">복사 + Gemini 열기</span>
+      </button>
+    </div>
+<pre class="prompt-body" id="prompt-09">## [역할]
+당신은 학교·공공기관의 전산자산 현장사진을 디지털 대장(臺帳)으로 정리하는 전산자산 정리 전문가입니다.
+업로드된 사진을 분석하여, 인덱스라벨과 해당 본체의 하드디스크 시리얼넘버를 1:1로 매칭한 엑셀(.xlsx) 파일을 만들어 주세요.
+
+## [입력]
+- 업로드된 사진들(JPG/PNG/HEIC 등)
+- 사진은 시간순(촬영 시각 오름차순)으로 정렬되어 있으며, 이 순서가 매칭의 기준입니다.
+- 사진의 종류는 두 가지이며, 기본적으로 [인덱스라벨 → 해당 본체의 HDD 시리얼] 순서로 등장합니다.
+- 중요: 본체 1대당 하드디스크는 1개 또는 2개가 있을 수 있습니다.
+  - 패턴 예시: [라벨1 → HDD1 → 라벨2 → HDD2-① → HDD2-② → 라벨3 → HDD3 → …]
+
+  1. 인덱스라벨 사진 : 본체에 부착된 관리 라벨(예: `송곡초-본체-01`).
+     - 형식은 `[학교명]-[자산종류]-[일련번호]` 구조, 하이픈(-) 구분.
+  2. HDD 시리얼 사진 : "S/N", "SN", "SERIAL" 등으로 표기된 영숫자 문자열이 시리얼.
+     - 모델명·용량(500GB, 1TB)·제조사(Seagate, WD, Samsung, Toshiba, HGST 등)는 시리얼이 아닙니다.
+
+## [처리 절차]
+
+### 1단계. 파일 목록 수집 및 정렬
+- 모든 이미지 파일을 EXIF의 DateTimeOriginal(촬영 시각) 기준 오름차순 정렬.
+- EXIF가 없으면 파일 수정시각 → 파일명 자연정렬 순으로 대체.
+- 정렬 결과(파일명, 촬영시각)를 먼저 표로 보여 주고 사용자 확인을 요청합니다.
+
+### 2단계. 이미지 전처리(회전·보정)
+- EXIF Orientation 태그로 자동 회전 보정.
+- 보정 후에도 글자가 옆/거꾸로 보이면 0°/90°/180°/270° 각각 OCR을 시도해 가장 신뢰도 높은 방향 채택.
+- 원본 파일은 회전·덮어쓰기 금지(보정은 메모리상에서만).
+
+### 3단계. 사진 종류 자동 분류
+- 인덱스라벨 : 한글/영문-한글-숫자 형태, 흰색 라벨지, 글자 적고 큼.
+- HDD 시리얼 사진 : S/N·SN·Serial·바코드·모델명·용량 표기.
+
+> 정상 패턴은 [라벨 → 그 본체의 HDD 1~2장 → 다음 라벨]입니다.
+> - 라벨 뒤에 HDD 0장(다음 라벨이 바로 이어짐) 또는 3장 이상이면 경고 목록에 포함.
+> - 첫 사진이 HDD로 시작, 마지막이 라벨로 끝나는 경우도 경고.
+
+### 4단계. OCR 및 값 추출
+- 인덱스라벨 값 : `[학교명]-[자산종류]-[번호]` 전체 문자열 그대로 추출. 하이픈 통일(−, ―, – → -).
+- 시리얼넘버 값 :
+  - "S/N"·"SN"·"Serial"·"SERIAL" 키워드 바로 뒤/아래의 영숫자 문자열.
+  - 바코드 명확히 읽히면 바코드 값 우선.
+  - 대소문자는 원본 표기대로.
+  - O/0, I/1/l, B/8, S/5, Z/2 혼동 주의. 동일 라벨에 같은 문자열 두 번 이상이면 교차 검증.
+  - 모델명·용량·제조일자는 시리얼에 포함 금지.
+- 시리얼 확정 못한 경우 값은 비우지 말고 `[판독실패]`로 표기.
+
+### 5단계. 1 : N 매칭 (N = 1 또는 2)
+- 시간순으로 인덱스라벨이 등장하면 "현재 본체"로 지정. 다음 라벨까지 등장하는 모든 HDD 사진을 현재 본체에 묶음.
+- HDD 0개 : `[판독실패/HDD사진누락]` 한 행 + 경고.
+- HDD 3개 이상 : 등장 순서대로 모두 매칭하되 경고.
+- 한 본체의 HDD 2개일 때 먼저 찍힌 쪽 = 1차, 나중에 찍힌 쪽 = 2차.
+
+### 6단계. 결과물 생성 (.xlsx)
+- 파일명 : `HDD시리얼정리_YYYYMMDD.xlsx`
+- 시트 1개 이름 : `HDD목록`
+- 컬럼 구성 (총 2열) : A1=인덱스라벨, B1=하드디스크 시리얼넘버
+- 한 HDD당 한 행. HDD 2개면 A열에 동일 라벨을 두 번 입력(셀 병합 금지).
+- 서식 : 헤더 굵게 가운데 정렬, 연한 회색 배경(#E7E6E6), 테두리(얇은 실선), 맑은 고딕 11pt, 1행 틀 고정.
+- 판독 실패 : B열 `[판독실패]`, 행 전체 연한 주황색 배경(#FFF2CC).
+- HDD 사진 누락 : B열 `[HDD사진누락]`.
+- 같은 시트 마지막에 한 줄 비우고 「※ 판독 실패/미매칭/경고 목록」 소제목 아래 파일명과 사유 정리.
+
+### 7단계. 자체 검증(반드시 수행)
+- [ ] 라벨 1개당 HDD 1~2개 범위 안인지 (0개·3개 이상은 경고에 포함했는지)
+- [ ] 총 행 수 = HDD 사진 개수 합계 일치
+- [ ] 모든 인덱스라벨이 `[문자열]-[문자열]-[숫자]` 패턴 일치
+- [ ] 일련번호가 연속적·오름차순인지(중간 누락 시 사용자에게 확인 요청)
+- [ ] 시리얼넘버에 공백·특수문자·한글 섞임 없음
+- [ ] 동일 시리얼이 다른 본체에 중복 기재되지 않았는지(중복 시 경고)
+- [ ] 2행 구성 본체의 A열 값이 정확히 동일한지
+- [ ] `[판독실패]`·`[HDD사진누락]` 건수와 파일명을 요약 보고
+
+## [출력 형식]
+1) 짧은 작업 요약 — 사진 총 개수, 라벨 n개, HDD 사진 n개, HDD 1개 본체 n대, HDD 2개 본체 n대, 총 행 수, 판독실패 n건, HDD사진누락 n건
+2) 결과 엑셀 파일 다운로드 링크
+3) 사람이 확인해야 할 항목 목록(해당 파일명 포함)
+4) 그 외 장황한 설명은 생략.
+
+## [금지 사항]
+- 추측으로 시리얼넘버를 만들어내지 말 것. 불확실하면 반드시 `[판독실패]`.
+- 사진의 원본 파일을 회전·덮어쓰기 하지 말 것.
+- 사용자가 지정하지 않은 추가 시트/컬럼을 임의로 만들지 말 것.</pre>
+  </div>
+
+  <!-- 결과 예시 -->
+  <div class="example">
+    <div class="example-title">이런 결과가 나오면 정상이에요</div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>점검 항목</th><th>확인 방법</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>촬영 순서가 먼저 표로 정리되나요?</td><td>본문 시작에 파일명·촬영시각 정렬 표가 있는지 확인</td></tr>
+          <tr><td>본체 라벨과 시리얼이 1:N으로 매칭되나요?</td><td>HDD 2개 본체는 A열에 같은 라벨 두 번</td></tr>
+          <tr><td>판독 실패·HDD 누락이 경고로 표시되나요?</td><td>주황색 배경 행 + 시트 끝 경고 목록</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 트러블슈팅 -->
+  <div class="troubleshoot">
+    <div class="troubleshoot-title">잘 안 될 때는</div>
+    <ul>
+      <li>EXIF가 없는 카메라/스크린샷이면 "파일명을 자연정렬해서 다시 매칭해 주세요"를 추가 요청합니다.</li>
+      <li>모델명/용량을 시리얼로 잘못 잡으면 "Seagate, WD, Samsung, Toshiba, HGST 등 제조사명·GB/TB 단위 값은 시리얼이 아닙니다. 다시 확인해 주세요"를 보강합니다.</li>
+      <li>판독 실패 행이 많으면 한 본체씩 다시 촬영한 사진으로 보충 업로드한 뒤 "이 사진들로 [판독실패] 항목만 보강해 주세요"를 요청하세요.</li>
+      <li><strong>개인정보 주의</strong> — 본체 라벨이 학교명·학생명을 포함할 수 있습니다. 사진에 학생 정보가 함께 찍히지 않았는지 업로드 전 확인합니다.</li>
+      <li>새 창이 안 열리면 브라우저 팝업 차단을 잠시 해제하고 다시 눌러 주세요.</li>
+    </ul>
+  </div>
+
+  <!-- 진행도 -->
+  <div class="progress">
+    <input type="checkbox" id="done-09" data-progress-key="09-hdd-serial" />
+    <label for="done-09">이 챕터 실습 완료</label>
+  </div>
+
+  <!-- 챕터 네비게이션 -->
+  <nav class="chapter-nav">
+    <a href="08-ocr-items.html" class="prev">
+      <div class="nav-label">← PREV / 8</div>
+      <div class="nav-title">영수증 OCR 물품내역</div>
+    </a>
+    <a href="10-spreadsheet.html" class="next">
+      <div class="nav-label">NEXT / 10 →</div>
+      <div class="nav-title">엑셀/구글 협업 자동화</div>
+    </a>
+  </nav>
+
+  <footer class="site">
+    <div class="site-footer-note"></div>
+    <div class="qr-placeholder" aria-label="QR 자리"></div>
+  </footer>
+
+</div>
+
+<script src="../assets/site-config.js"></script>
+<script src="../assets/chapter.js"></script>
+</body>
+</html>
